@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Finanzas Personales</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="stylesheet" href="src/css/dashboard.css">
+    <link rel="stylesheet" href="src/css/debts.css">
+    <link rel="stylesheet" href="src/css/annual.css">
+    <link rel="stylesheet" href="src/css/simulation.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Gestor de Finanzas Personales</h1>
+            <nav>
+                <ul>
+                    <li><a href="#dashboard" id="dashboard-tab" class="tab-link active">📊 Dashboard</a></li>
+                    <li><a href="#debts" id="debts-tab" class="tab-link">💳 Deudas</a></li>
+                    <li><a href="#annual" id="annual-tab" class="tab-link">📅 Registros Anuales</a></li>
+                    <li><a href="#simulation" id="simulation-tab" class="tab-link">🔮 Simulaciones</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <!-- DASHBOARD TAB -->
+            <section id="dashboard" class="tab-content active">
+                <h2>Control Mensual</h2>
+                
+                <!-- Selector de Mes -->
+                <div class="month-selector">
+                    <label for="month-year-select">📅 Mes a registrar:</label>
+                    <input type="month" id="month-year-select" class="month-input">
+                    <button id="load-month" class="btn-info">Cargar Mes</button>
+                    <span id="current-month-display" class="current-month"></span>
+                </div>
+                
+                <!-- Resumen de Balance -->
+                <div class="balance-summary">
+                    <div class="balance-card total">
+                        <h3>💰 Balance Total</h3>
+                        <p id="total-balance">$0.00</p>
+                    </div>
+                    <div class="balance-card income">
+                        <h3>📈 Ingresos</h3>
+                        <p id="total-income">$0.00</p>
+                    </div>
+                    <div class="balance-card expense">
+                        <h3>📉 Gastos</h3>
+                        <p id="total-expenses">$0.00</p>
+                    </div>
+                    <div class="balance-card savings">
+                        <h3>🏦 Ahorros</h3>
+                        <p id="total-savings">$0.00</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Sección de Ingresos -->
+                    <div class="section-card">
+                        <h3>💵 Agregar Ingreso</h3>
+                        <div class="input-group">
+                            <input type="number" id="income-amount" placeholder="Monto" step="0.01" min="0">
+                            <input type="text" id="income-description" placeholder="Descripción (ej. Salario)">
+                            <select id="income-frequency">
+                                <option value="monthly">Mensual</option>
+                                <option value="bi-weekly">Quincenal</option>
+                            </select>
+                            <button id="add-income" class="btn-primary">Agregar Ingreso</button>
+                        </div>
+                        
+                        <div class="list-container">
+                            <h4>Ingresos del Mes</h4>
+                            <ul id="income-list"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Sección de Gastos -->
+                    <div class="section-card">
+                        <h3>💸 Agregar Gasto</h3>
+                        <div class="input-group">
+                            <input type="number" id="expense-amount" placeholder="Monto" step="0.01" min="0">
+                            <input type="text" id="expense-description" placeholder="Descripción">
+                            <select id="expense-type">
+                                <option value="variable">Gasto Variable</option>
+                                <option value="fixed">Gasto Fijo</option>
+                            </select>
+                            <button id="add-expense" class="btn-secondary">Agregar Gasto</button>
+                        </div>
+                        
+                        <div class="list-container">
+                            <h4>Gastos del Mes</h4>
+                            <ul id="expense-list"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Sección de Ahorros -->
+                    <div class="section-card">
+                        <h3>🏦 Dinero para Ahorrar</h3>
+                        <div class="input-group">
+                            <input type="number" id="savings-amount" placeholder="Monto a ahorrar" step="0.01" min="0">
+                            <input type="text" id="savings-description" placeholder="Descripción del ahorro (ej: Emergencias, Vacaciones)">
+                            <button id="add-savings" class="btn-success">Agregar Ahorro</button>
+                        </div>
+                        
+                        <div class="list-container">
+                            <h4>Ahorros del Mes</h4>
+                            <ul id="savings-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico -->
+                <div class="chart-container">
+                    <canvas id="monthly-chart"></canvas>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="action-buttons">
+                    <button id="save-month" class="btn-success">💾 Guardar Mes</button>
+                    <button id="clear-month" class="btn-danger">🗑️ Limpiar Mes</button>
+                    <button id="budget-rules" class="btn-info">💡 ¿Cómo dividir tu salario?</button>
+                </div>
+            </section>
+
+            <!-- DEUDAS TAB -->
+            <section id="debts" class="tab-content">
+                <h2>💳 Gestión de Deudas</h2>
+                
+                <!-- Resumen de Deudas -->
+                <div class="debt-summary">
+                    <div class="balance-card debt-total">
+                        <h3>💰 Deuda Total</h3>
+                        <p id="total-debt">$0.00</p>
+                    </div>
+                    <div class="balance-card debt-paid">
+                        <h3>✅ Total Pagado</h3>
+                        <p id="total-paid">$0.00</p>
+                    </div>
+                    <div class="balance-card debt-remaining">
+                        <h3>⏳ Por Pagar</h3>
+                        <p id="total-remaining">$0.00</p>
+                    </div>
+                    <div class="balance-card debt-progress">
+                        <h3>📊 Progreso</h3>
+                        <p id="debt-progress">0%</p>
+                    </div>
+                </div>
+
+                <div class="debt-grid">
+                    <!-- Agregar Nueva Deuda -->
+                    <div class="section-card">
+                        <h3>💳 Agregar Deuda</h3>
+                        <div class="input-group">
+                            <input type="text" id="debt-name" placeholder="Nombre de la deuda (ej. Tarjeta Visa)">
+                            <input type="number" id="debt-total" placeholder="Monto total" step="0.01" min="0">
+                            <input type="number" id="debt-interest" placeholder="Tasa de interés (%)" step="0.01" min="0">
+                            <input type="date" id="debt-start-date">
+                            <select id="debt-type">
+                                <option value="credit-card">Tarjeta de Crédito</option>
+                                <option value="personal-loan">Préstamo Personal</option>
+                                <option value="mortgage">Hipoteca</option>
+                                <option value="car-loan">Crédito Automotriz</option>
+                                <option value="other">Otro</option>
+                            </select>
+                            <button id="add-debt" class="btn-secondary">Agregar Deuda</button>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Deudas -->
+                    <div class="section-card">
+                        <h3>📋 Mis Deudas</h3>
+                        <div id="debt-list" class="debt-list-container"></div>
+                    </div>
+                </div>
+
+                <!-- Modal de Pagos -->
+                <div id="payment-modal" class="debt-modal" style="display: none;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 id="payment-modal-title">Registrar Pago</h3>
+                            <button class="close-modal" onclick="closePaymentModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="input-group">
+                                <input type="number" id="payment-amount" placeholder="Monto del pago" step="0.01" min="0">
+                                <input type="date" id="payment-date">
+                                <input type="text" id="payment-note" placeholder="Nota (opcional)">
+                                <button id="add-payment" class="btn-success">Registrar Pago</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REGISTROS ANUALES TAB -->
+            <section id="annual" class="tab-content">
+                <h2>📅 Registros Anuales</h2>
+                
+                <!-- Filtros -->
+                <div class="filters">
+                    <select id="year-filter">
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                    <button id="filter-year" class="btn-primary">Filtrar</button>
+                </div>
+
+                <!-- Resumen Anual -->
+                <div class="annual-summary">
+                    <div class="summary-card">
+                        <h3>📊 Resumen del Año</h3>
+                        <p>Total Ingresos: <span id="annual-total-income">$0.00</span></p>
+                        <p>Total Gastos: <span id="annual-total-expenses">$0.00</span></p>
+                        <p>Balance Anual: <span id="annual-balance">$0.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Gráfico Anual -->
+                <div class="chart-container">
+                    <canvas id="annual-chart"></canvas>
+                </div>
+
+                <!-- Lista de Meses -->
+                <div class="months-container">
+                    <h3>Detalle por Mes</h3>
+                    <div id="months-list"></div>
+                </div>
+            </section>
+
+            <!-- SIMULACIONES TAB -->
+            <section id="simulation" class="tab-content">
+                <h2>🔮 Simulaciones Financieras</h2>
+                
+                <div class="simulation-grid">
+                    <!-- Simulador de Préstamos -->
+                    <div class="simulation-card">
+                        <h3>💳 Simulador de Préstamos</h3>
+                        <div class="input-group">
+                            <div class="debt-info-display">
+                                <label>Tus Deudas Actuales:</label>
+                                <div id="current-debts-summary" class="debt-summary-box">
+                                    <div class="debt-stat">
+                                        <span class="label">Total de Deudas:</span>
+                                        <span id="sim-total-debt" class="value">$0.00</span>
+                                    </div>
+                                    <div class="debt-stat">
+                                        <span class="label">Total Restante:</span>
+                                        <span id="sim-remaining-debt" class="value">$0.00</span>
+                                    </div>
+                                    <div class="debt-stat">
+                                        <span class="label">Número de Deudas:</span>
+                                        <span id="sim-debt-count" class="value">0</span>
+                                    </div>
+                                </div>
+                                <p class="debt-note">📝 Los datos se toman automáticamente de tu sección de Deudas</p>
+                            </div>
+                            
+                            <label>Monto del Préstamo Solicitado:</label>
+                            <input type="number" id="loan-amount" placeholder="4000" step="0.01" min="0">
+                            
+                            <label>Tasa de Interés Anual (%):</label>
+                            <input type="number" id="interest-rate" placeholder="12" step="0.01" min="0" max="100">
+                            
+                            <label>Plazo en Meses:</label>
+                            <input type="number" id="loan-term" placeholder="24" min="1" max="120">
+                            
+                            <button id="simulate-loan" class="btn-primary">Simular Préstamo</button>
+                        </div>
+                    </div>
+
+                    <!-- Resultados de Simulación -->
+                    <div class="simulation-card">
+                        <h3>📊 Resultados de la Simulación</h3>
+                        <div id="simulation-results">
+                            <div class="result-item">
+                                <span> Pago mensual del préstamo:</span>
+                                <span id="monthly-payment">$0.00</span>
+                            </div>
+                            <div class="result-item">
+                                <span>📊 Total a pagar por el préstamo:</span>
+                                <span id="total-payment">$0.00</span>
+                            </div>
+                            <div class="result-item">
+                                <span>💸 Intereses totales:</span>
+                                <span id="total-interest">$0.00</span>
+                            </div>
+                            <!-- div class="result-item">
+                                <span>✅ ¿Es viable el préstamo?</span>
+                                <span id="loan-viability">Pendiente análisis</span>
+                            </div> {% endcomment %}-->
+                            
+                        </div>
+                        
+                        <!-- Análisis de Pago de Deudas -->
+                        <div id="debt-payment-analysis" class="debt-analysis-section" style="display: none;">
+                            <h4>💡 Análisis de Pago de Deudas</h4>
+                            <div class="analysis-content">
+                                <div class="analysis-summary">
+                                    <p id="debt-payment-summary">Con el préstamo solicitado podrías pagar...</p>
+                                </div>
+                                <div class="payable-debts-list">
+                                    <h5>💳 Deudas que podrías liquidar:</h5>
+                                    <ul id="payable-debts"></ul>
+                                </div>
+                                <div class="remaining-loan-info">
+                                    <p id="remaining-loan-amount">Monto restante del préstamo: <span>$0.00</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Amortización -->
+                <div class="amortization-container">
+                    <h3>📋 Tabla de Amortización</h3>
+                    <div id="amortization-table"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="src/js/auth.js"></script>
+    <script src="src/js/storage.js"></script>
+    <script src="src/js/app.js"></script>
+    <script src="src/js/dashboard.js"></script>
+    <script src="src/js/debts.js"></script>
+    <script src="src/js/annual.js"></script>
+    <script src="src/js/simulation.js"></script>
+    <script src="src/js/utils.js"></script>
+</body>
+</html>

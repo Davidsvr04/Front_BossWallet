@@ -1,0 +1,31 @@
+{
+  "name": "personal-finance-manager",
+  "version": "1.0.0",
+  "description": "A personal finance manager application that allows users to track income, expenses, and simulate loan scenarios.",
+  "main": "src/js/app.js",
+  "scripts": {
+    "start": "live-server src",
+    "build": "webpack --mode production",
+    "test": "jest"
+  },
+  "keywords": [
+    "finance",
+    "personal finance",
+    "budgeting",
+    "income",
+    "expenses",
+    "loan simulation"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^3.7.0",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "jest": "^27.0.6",
+    "webpack": "^5.64.0",
+    "webpack-cli": "^4.9.1",
+    "live-server": "^1.2.1"
+  }
+}

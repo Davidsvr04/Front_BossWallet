@@ -1,0 +1,380 @@
+/* Estilos para Simulaciones */
+.simulation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.simulation-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    position: relative;
+    overflow: hidden;
+}
+
+.simulation-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.simulation-card h3 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    border-bottom: 2px solid #9b59b6;
+    padding-bottom: 0.8rem;
+}
+
+/* Resultados de simulación */
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin: 0.8rem 0;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #9b59b6;
+    transition: background-color 0.3s ease;
+}
+
+.result-item:hover {
+    background: #e9ecef;
+}
+
+.result-item span:first-child {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.result-item span:last-child {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #9b59b6;
+}
+
+/* Colores específicos para diferentes tipos de resultados */
+.result-item.positive span:last-child {
+    color: #27ae60;
+}
+
+.result-item.negative span:last-child {
+    color: #e74c3c;
+}
+
+.result-item.warning span:last-child {
+    color: #f39c12;
+}
+
+/* Tabla de amortización */
+.amortization-container {
+    margin: 2rem 0;
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+}
+
+.amortization-container h3 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    text-align: center;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.8rem;
+}
+
+.amortization-table {
+    overflow-x: auto;
+}
+
+.amortization-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.amortization-table th {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+    border: none;
+}
+
+.amortization-table td {
+    padding: 0.8rem;
+    text-align: center;
+    border: none;
+    border-bottom: 1px solid #eee;
+}
+
+.amortization-table tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.amortization-table tbody tr:hover {
+    background: #e3f2fd;
+    transform: scale(1.01);
+    transition: all 0.3s ease;
+}
+
+/* Estilos para indicadores de viabilidad */
+.viability-indicator {
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.viability-indicator.viable {
+    background: rgba(39, 174, 96, 0.1);
+    color: #27ae60;
+    border: 1px solid rgba(39, 174, 96, 0.3);
+}
+
+.viability-indicator.risky {
+    background: rgba(243, 156, 18, 0.1);
+    color: #f39c12;
+    border: 1px solid rgba(243, 156, 18, 0.3);
+}
+
+.viability-indicator.not-viable {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.viability-reason {
+    margin-top: 0.8rem;
+    padding: 1rem;
+    background: rgba(52, 152, 219, 0.05);
+    border-left: 4px solid #3498db;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #2c3e50;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .simulation-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .amortization-table {
+        font-size: 0.8rem;
+    }
+    
+    .amortization-table th,
+    .amortization-table td {
+        padding: 0.5rem 0.25rem;
+    }
+}
+
+/* Estilos para visualización de deudas en simulaciones */
+.debt-info-display {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+}
+
+.debt-summary-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.debt-stat {
+    background: white;
+    padding: 0.8rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.debt-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.debt-stat .label {
+    display: block;
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+.debt-stat .value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.debt-note {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-style: italic;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(52, 152, 219, 0.1);
+    border-radius: 6px;
+    border-left: 3px solid #3498db;
+}
+
+/* Actualizar grid de deudas en responsive */
+@media (max-width: 576px) {
+    .debt-summary-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Estilos para Análisis de Pago de Deudas */
+.debt-analysis-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.debt-analysis-section h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.5rem;
+}
+
+.analysis-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.analysis-summary {
+    background: rgba(52, 152, 219, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+.analysis-summary p {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.payable-debts-list h5 {
+    color: #34495e;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.payable-debts-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.payable-debts-list li {
+    background: white;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.payable-debts-list li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.debt-name {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.debt-amount {
+    font-weight: bold;
+    color: #27ae60;
+}
+
+.remaining-loan-info {
+    background: rgba(243, 156, 18, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #f39c12;
+    text-align: center;
+}
+
+.remaining-loan-info p {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.remaining-loan-info span {
+    color: #f39c12;
+    font-weight: bold;
+}
+
+/* No debts message */
+.no-debts-message {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 2rem;
+    background: rgba(108, 117, 125, 0.1);
+    border-radius: 8px;
+    border: 1px dashed #6c757d;
+}
+
+/* Responsive para análisis de deudas */
+@media (max-width: 768px) {
+    .payable-debts-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .debt-amount {
+        align-self: flex-end;
+    }
+}

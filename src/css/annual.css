@@ -1,0 +1,551 @@
+/* Estilos para Registros Anuales */
+.filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    align-items: center;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.filters select {
+    max-width: 150px;
+}
+
+.annual-summary {
+    margin: 2rem 0;
+}
+
+.summary-card {
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    border: 1px solid #e9ecef;
+    border-left: 4px solid #3498db;
+}
+
+.summary-card h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.summary-card p {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-card span {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Contenedor de meses */
+.months-container {
+    margin: 2rem 0;
+}
+
+.months-container h3 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.months-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.month-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.month-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.month-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.month-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.month-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.month-year {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.month-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.stat-label {
+    color: #555;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.stat-value.income {
+    color: #27ae60;
+}
+
+.stat-value.expense {
+    color: #e74c3c;
+}
+
+.stat-value.balance {
+    color: #3498db;
+}
+
+.stat-value.balance.negative {
+    color: #e74c3c;
+}
+
+.stat-value.balance.positive {
+    color: #27ae60;
+}
+
+/* Botón para ver detalles */
+.view-details-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.view-details-btn:hover {
+    background: linear-gradient(135deg, #2980b9, #1f5f8b);
+    transform: translateY(-1px);
+}
+
+/* Estado vacío */
+.empty-months {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+}
+
+.empty-months h3 {
+    color: #999;
+    margin-bottom: 1rem;
+}
+
+.empty-months p {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filters select {
+        max-width: none;
+    }
+    
+    .months-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .month-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .month-detail-modal .modal-content {
+        width: 95%;
+        margin: 5% auto;
+        max-height: 90vh;
+    }
+    
+    .modal-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .detail-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .detail-list li .amount {
+        align-self: flex-end;
+    }
+}
+
+/* Modal para detalle de mes - POPUP CENTRADO */
+.month-detail-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { 
+        opacity: 0; 
+    }
+    to { 
+        opacity: 1; 
+    }
+}
+
+@keyframes modalSlideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.month-detail-modal .modal-content {
+    background-color: #ffffff;
+    margin: 3% auto;
+    padding: 0;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 900px;
+    max-height: 85vh;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+    animation: modalSlideIn 0.4s ease-out;
+    position: relative;
+}
+
+.month-detail-modal .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.month-detail-modal .modal-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.month-detail-modal .modal-header h2::before {
+    content: '📅';
+    font-size: 1.8rem;
+}
+
+.close-modal {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1) rotate(90deg);
+}
+
+.month-detail-modal .modal-body {
+    padding: 2rem;
+    overflow-y: auto;
+    max-height: calc(85vh - 120px);
+}
+
+/* Sección de resumen en el modal */
+.modal-summary {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #dee2e6;
+}
+
+.modal-summary h3 {
+    color: #2c3e50;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.modal-summary h3::before {
+    content: '📊';
+    font-size: 1.2rem;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.summary-item {
+    text-align: center;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.summary-item .label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.summary-item .value {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.summary-item.income .value {
+    color: #27ae60;
+}
+
+.summary-item.expense .value {
+    color: #e74c3c;
+}
+
+.summary-item.balance .value {
+    color: #3498db;
+}
+
+.summary-item.balance.negative .value {
+    color: #e74c3c;
+}
+
+/* Secciones de detalle en el modal */
+.detail-section {
+    margin-bottom: 2.5rem;
+}
+
+.detail-section h3 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 3px solid;
+    font-weight: 700;
+}
+
+.detail-section.income h3 {
+    border-bottom-color: #27ae60;
+}
+
+.detail-section.expense h3 {
+    border-bottom-color: #e74c3c;
+}
+
+.detail-section.income h3::before {
+    content: '💰';
+    font-size: 1.3rem;
+}
+
+.detail-section.expense h3::before {
+    content: '💸';
+    font-size: 1.3rem;
+}
+
+.detail-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.detail-list li {
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid;
+    position: relative;
+    overflow: hidden;
+}
+
+.detail-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+}
+
+.detail-list.income li {
+    background: linear-gradient(135deg, rgba(39, 174, 96, 0.08) 0%, rgba(255, 255, 255, 1) 100%);
+    border-color: rgba(39, 174, 96, 0.2);
+}
+
+.detail-list.income li::before {
+    background: #27ae60;
+}
+
+.detail-list.income li:hover {
+    background: linear-gradient(135deg, rgba(39, 174, 96, 0.15) 0%, rgba(255, 255, 255, 1) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.2);
+}
+
+.detail-list.expense li {
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.08) 0%, rgba(255, 255, 255, 1) 100%);
+    border-color: rgba(231, 76, 60, 0.2);
+}
+
+.detail-list.expense li::before {
+    background: #e74c3c;
+}
+
+.detail-list.expense li:hover {
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.15) 0%, rgba(255, 255, 255, 1) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.2);
+}
+
+.detail-list li .description {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-left: 1rem;
+}
+
+.detail-list li .description .main-text {
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.detail-list li .description .sub-text {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-style: italic;
+    background: rgba(108, 117, 125, 0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    display: inline-block;
+    max-width: fit-content;
+}
+
+.detail-list li .amount {
+    font-weight: bold;
+    font-size: 1.4rem;
+    text-align: right;
+    min-width: 120px;
+}
+
+.detail-list.income li .amount {
+    color: #27ae60;
+}
+
+.detail-list.expense li .amount {
+    color: #e74c3c;
+}
+
+/* Estado cuando no hay datos */
+.no-data {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #6c757d;
+    font-style: italic;
+}
+
+.no-data::before {
+    content: '📋';
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}

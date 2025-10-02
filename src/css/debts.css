@@ -1,0 +1,438 @@
+/* Estilos para Gestión de Deudas */
+
+/* Resumen de deudas */
+.debt-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.debt-summary .balance-card.debt-total::before {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.debt-summary .balance-card.debt-paid::before {
+    background: linear-gradient(135deg, #27ae60, #219a52);
+}
+
+.debt-summary .balance-card.debt-remaining::before {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.debt-summary .balance-card.debt-progress::before {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.debt-summary .balance-card.debt-total p {
+    color: #e74c3c;
+}
+
+.debt-summary .balance-card.debt-paid p {
+    color: #27ae60;
+}
+
+.debt-summary .balance-card.debt-remaining p {
+    color: #f39c12;
+}
+
+.debt-summary .balance-card.debt-progress p {
+    color: #3498db;
+}
+
+/* Grid de deudas */
+.debt-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+/* Lista de deudas */
+.debt-list-container {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.debt-item {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.debt-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.debt-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 1.5rem;
+    border-bottom: 1px solid #dee2e6;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.debt-header:hover {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+}
+
+.debt-info {
+    flex: 1;
+}
+
+.debt-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.debt-type-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+    font-weight: 500;
+}
+
+.debt-amounts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.amount-info {
+    text-align: center;
+}
+
+.amount-label {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.2rem;
+}
+
+.amount-value {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.amount-value.total {
+    color: #e74c3c;
+}
+
+.amount-value.paid {
+    color: #27ae60;
+}
+
+.amount-value.remaining {
+    color: #f39c12;
+}
+
+.debt-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.debt-actions button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-pay {
+    background: #27ae60;
+    color: white;
+}
+
+.btn-pay:hover {
+    background: #219a52;
+    transform: translateY(-1px);
+}
+
+.btn-details {
+    background: #3498db;
+    color: white;
+}
+
+.btn-details:hover {
+    background: #2980b9;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+}
+
+/* Barra de progreso */
+.debt-progress-bar {
+    margin-top: 1rem;
+    background: #e9ecef;
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.debt-progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #27ae60, #219a52);
+    transition: width 0.5s ease;
+    border-radius: 10px;
+}
+
+/* Detalles expandibles */
+.debt-details {
+    padding: 1.5rem;
+    border-top: 1px solid #e9ecef;
+    background: #f8f9fa;
+    display: none;
+}
+
+.debt-details.expanded {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 300px;
+    }
+}
+
+.debt-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+}
+
+.stat-item .label {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+.stat-item .value {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Historial de pagos */
+.payment-history {
+    margin-top: 1.5rem;
+}
+
+.payment-history h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.payment-history h4::before {
+    content: '📋';
+    font-size: 1rem;
+}
+
+.payment-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.payment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border: 1px solid #e9ecef;
+}
+
+.payment-date {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.payment-amount {
+    font-weight: bold;
+    color: #27ae60;
+}
+
+.payment-note {
+    font-size: 0.8rem;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Modal para pagos */
+.debt-modal {
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+}
+
+.debt-modal .modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 0;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+.debt-modal .modal-header {
+    background: linear-gradient(135deg, #27ae60 0%, #219a52 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px 15px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.debt-modal .modal-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.debt-modal .close-modal {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.debt-modal .close-modal:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.debt-modal .modal-body {
+    padding: 2rem;
+}
+
+/* Estado vacío */
+.empty-debts {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #6c757d;
+}
+
+.empty-debts::before {
+    content: '💳';
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-debts h3 {
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.empty-debts p {
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .debt-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .debt-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .debt-amounts {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .debt-actions {
+        flex-direction: column;
+    }
+    
+    .debt-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .payment-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+/* Scroll personalizado para listas */
+.debt-list-container::-webkit-scrollbar,
+.payment-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.debt-list-container::-webkit-scrollbar-track,
+.payment-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.debt-list-container::-webkit-scrollbar-thumb,
+.payment-list::-webkit-scrollbar-thumb {
+    background: #e74c3c;
+    border-radius: 3px;
+}
+
+.debt-list-container::-webkit-scrollbar-thumb:hover,
+.payment-list::-webkit-scrollbar-thumb:hover {
+    background: #c0392b;
+}
